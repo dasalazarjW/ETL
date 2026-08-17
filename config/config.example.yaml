@@ -1,0 +1,19 @@
+impala:
+  host: "impala.host.local"
+  port: 21050
+  user: "usuario_impala"
+  password: "<REEMPLAZAR>"
+  auth_mechanism: "PLAIN"
+  use_ssl: false
+
+sftp:
+  host: "sftp.host.local"
+  port: 22
+  user: "usuario_sftp"
+  password: "<REEMPLAZAR>"
+  remote_dir: "/02_Reportes_SOC/02_SWITCH_OFF_ON"
+
+output:
+  local_output_dir: "/tmp/SOC_01/02_SWITCH_OFF_ON"
+  log_file: "/tmp/SOC_01/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.log"
+  keep_local_file: false
