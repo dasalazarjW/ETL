@@ -12,5 +12,11 @@ SELECT
   (SUM(l4_ul_throughput) + SUM(l4_dw_throughput))/(1024*1024*1024) AS TRAFICO_TOTAL_B
 FROM {{SOURCE_TABLE}} a, nethouse.dim_loc_cgisai b
 WHERE a.mcc = 730 AND a.cgisai = b.cgisai
-GROUP BY Fecha, Hora, a.mnc, b.layer2name, b.layer4name, b.site_name
+GROUP BY
+  FROM_UNIXTIME(starttime, 'yyyy-MM-dd'),
+  FROM_UNIXTIME(starttime, 'HH:mm'),
+  a.mnc,
+  b.layer2name,
+  b.layer4name,
+  b.site_name
 ORDER BY Hora ASC

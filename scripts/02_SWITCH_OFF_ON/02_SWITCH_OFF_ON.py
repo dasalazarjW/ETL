@@ -175,6 +175,7 @@ def upload_sftp(sftp_cfg: Dict[str, Any], local_file: Path, logger: logging.Logg
 
     logger.info("Conectando a SFTP %s:%s", host, port)
     transport = paramiko.Transport((host, port))
+    sftp = None
     try:
         transport.connect(**{"username": user, "password": password})
         sftp = paramiko.SFTPClient.from_transport(transport)
@@ -182,6 +183,8 @@ def upload_sftp(sftp_cfg: Dict[str, Any], local_file: Path, logger: logging.Logg
         logger.info("Subiendo archivo a %s", remote_path)
         sftp.put(str(local_file), remote_path)
     finally:
+        if sftp is not None:
+            sftp.close()
         transport.close()
 
 

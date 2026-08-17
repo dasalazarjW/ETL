@@ -16,7 +16,7 @@ Automatización del reporte diario basado en el procedimiento de `Procedimiento_
 ## Instalación
 
 ```bash
-cd /home/runner/work/ETL/ETL
+cd <repo_root>
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -27,7 +27,7 @@ pip install -r requirements.txt
 1. Copiar el archivo de ejemplo y completar valores reales:
 
 ```bash
-cp /home/runner/work/ETL/ETL/config/config.example.yaml /home/runner/work/ETL/ETL/config/config.yaml
+cp <repo_root>/config/config.example.yaml <repo_root>/config/config.yaml
 ```
 
 2. Ajustar conexión Impala/Hive y SFTP en `config/config.yaml`.
@@ -53,23 +53,23 @@ El sufijo se valida como numérico para evitar inyección SQL en el nombre de ta
 Por defecto toma **día anterior**:
 
 ```bash
-python /home/runner/work/ETL/ETL/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
-  --config /home/runner/work/ETL/ETL/config/config.yaml
+python <repo_root>/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
+  --config <repo_root>/config/config.yaml
 ```
 
 Para fecha específica:
 
 ```bash
-python /home/runner/work/ETL/ETL/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
-  --config /home/runner/work/ETL/ETL/config/config.yaml \
+python <repo_root>/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
+  --config <repo_root>/config/config.yaml \
   --fecha 2024-08-16
 ```
 
 Para forzar sufijo manual:
 
 ```bash
-python /home/runner/work/ETL/ETL/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
-  --config /home/runner/work/ETL/ETL/config/config.yaml \
+python <repo_root>/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py \
+  --config <repo_root>/config/config.yaml \
   --suffix 20681
 ```
 
@@ -81,12 +81,12 @@ Salida esperada del archivo:
 Ejemplo alineado al esquema del PDF (ejecución 05:30 diaria):
 
 ```cron
-30 5 * * * /usr/bin/python3 /home/runner/work/ETL/ETL/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py --config /home/runner/work/ETL/ETL/config/config.yaml >> /tmp/SOC_01/02_SWITCH_OFF_ON/cron.log 2>&1
+30 5 * * * /usr/bin/python3 <repo_root>/scripts/02_SWITCH_OFF_ON/02_SWITCH_OFF_ON.py --config <repo_root>/config/config.yaml >> /tmp/SOC_01/02_SWITCH_OFF_ON/cron.log 2>&1
 ```
 
 ## Pruebas
 
 ```bash
-cd /home/runner/work/ETL/ETL
+cd <repo_root>
 pytest -q tests/test_table_suffix.py
 ```
