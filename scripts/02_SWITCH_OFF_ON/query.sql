@@ -15,7 +15,11 @@ WHERE a.mcc = 730 AND a.cgisai = b.cgisai
 GROUP BY
   FROM_UNIXTIME(starttime, 'yyyy-MM-dd'),
   FROM_UNIXTIME(starttime, 'HH:mm'),
-  a.mnc,
+  CASE
+    WHEN a.mnc IN ('02') THEN 'Movistar'
+    WHEN a.mnc IN ('03') THEN 'Claro'
+    WHEN a.mnc IN ('01') THEN 'Entel'
+  END,
   b.layer2name,
   b.layer4name,
   b.site_name

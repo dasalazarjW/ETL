@@ -31,7 +31,7 @@ cp <repo_root>/config/config.example.yaml <repo_root>/config/config.yaml
 ```
 
 2. Ajustar conexión Impala/Hive y SFTP en `config/config.yaml`.
-3. Si se prefiere, sobreescribir valores con variables de entorno:
+3. Si se prefiere, sobrescribir valores con variables de entorno:
    - `IMPALA_HOST`, `IMPALA_PORT`, `IMPALA_USER`, `IMPALA_PASSWORD`, `IMPALA_AUTH_MECHANISM`, `IMPALA_USE_SSL`
    - `SFTP_HOST`, `SFTP_PORT`, `SFTP_USER`, `SFTP_PASSWORD`, `SFTP_REMOTE_DIR`
    - `ETL_LOCAL_OUTPUT_DIR`, `ETL_LOG_FILE`, `ETL_KEEP_LOCAL_FILE`
